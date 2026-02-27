@@ -1,0 +1,12 @@
+src/
+.github/
+*.test.ts
+vitest.config.ts
+biome.json
+.oxlintrc.json
+knip.json
+coverage/
+lefthook.yml
+CLAUDE.md
+.gitignore
+tsconfig.json
