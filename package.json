@@ -1,0 +1,74 @@
+{
+  "name": "askp",
+  "version": "0.1.0",
+  "description": "Convert Agent Skills packages (SKILL.md) into Kiro Powers packages (POWER.md + steering/ + resources/)",
+  "type": "module",
+  "bin": {
+    "askp": "dist/cli.mjs"
+  },
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc && mv dist/cli.js dist/cli.mjs && chmod +x dist/cli.mjs",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:watch": "vitest",
+    "lint": "oxlint -c .oxlintrc.json --tsconfig ./tsconfig.json --import-plugin --deny-warnings ./src",
+    "lint:fix": "oxlint -c .oxlintrc.json --tsconfig ./tsconfig.json --import-plugin --fix ./src",
+    "format": "biome check --write ./src",
+    "format:check": "biome check ./src",
+    "check": "tsc --noEmit",
+    "dead-code": "knip",
+    "audit": "bun audit",
+    "security": "bun run dead-code && bun run audit",
+    "validate": "bun run check && bun run lint && bun run format:check && bun run test:coverage",
+    "ci": "bun run lint && bun run format:check && bun run check && bun run dead-code && bun run audit && bun run test:coverage && bun run build",
+    "prepublishOnly": "bun run build"
+  },
+  "dependencies": {
+    "commander": "^13.0.0",
+    "fs-extra": "^11.0.0",
+    "gray-matter": "^4.0.0",
+    "yaml": "^2.0.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.3.15",
+    "@types/bun": "^1.2.0",
+    "@types/fs-extra": "^11.0.0",
+    "@vitest/coverage-v8": "^4.0.18",
+    "knip": "^5.83.1",
+    "oxlint": "^0.15.0",
+    "typescript": "^5.7.0",
+    "vitest": "^4.0.18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/watany-dev/as-kp.git"
+  },
+  "homepage": "https://github.com/watany-dev/as-kp#readme",
+  "bugs": {
+    "url": "https://github.com/watany-dev/as-kp/issues"
+  },
+  "keywords": [
+    "agent-skill",
+    "kiro",
+    "power",
+    "converter",
+    "cli",
+    "skill-md",
+    "power-md"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "MIT"
+}
