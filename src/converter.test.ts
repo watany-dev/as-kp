@@ -411,4 +411,42 @@ describe("convert", () => {
       }),
     ).rejects.toThrow("--mcp-template not found");
   });
+
+  it("throws if output dir is the same as skill dir", async () => {
+    const skillDir = await createSkillDir(tmpDir, "name: test\ndescription: d", "body");
+
+    await expect(
+      convert(skillDir, skillDir, {
+        overwrite: false,
+        dryRun: false,
+        noResources: false,
+      }),
+    ).rejects.toThrow("Output directory must differ from skill directory");
+  });
+
+  it("throws if output dir is inside skill dir", async () => {
+    const skillDir = await createSkillDir(tmpDir, "name: test\ndescription: d", "body");
+    const powerDir = path.join(skillDir, "output");
+
+    await expect(
+      convert(skillDir, powerDir, {
+        overwrite: false,
+        dryRun: false,
+        noResources: false,
+      }),
+    ).rejects.toThrow("Output directory must not be inside the skill directory");
+  });
+
+  it("throws if skill dir is inside output dir", async () => {
+    const powerDir = path.join(tmpDir, "power-parent");
+    const skillDir = await createSkillDir(powerDir, "name: test\ndescription: d", "body");
+
+    await expect(
+      convert(skillDir, powerDir, {
+        overwrite: true,
+        dryRun: false,
+        noResources: false,
+      }),
+    ).rejects.toThrow("Skill directory must not be inside the output directory");
+  });
 });
