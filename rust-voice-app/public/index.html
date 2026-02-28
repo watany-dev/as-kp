@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Transcribe</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Voice Transcribe</h1>
+        </header>
+
+        <div class="controls">
+            <div class="buttons">
+                <button id="btn-start" type="button">Start</button>
+                <button id="btn-stop" type="button" disabled>Stop</button>
+                <button id="btn-clear" type="button" disabled>Clear</button>
+                <select id="select-lang">
+                    <option value="">auto</option>
+                    <option value="ja">日本語</option>
+                    <option value="en">English</option>
+                </select>
+            </div>
+            <div class="status">
+                <span id="status-indicator" class="indicator"></span>
+                <span id="status-text">Ready</span>
+            </div>
+            <div class="level-meter">
+                <div id="level-bar" class="level-bar"></div>
+            </div>
+        </div>
+
+        <div class="transcript-area">
+            <h2>Transcript</h2>
+            <div id="transcript" class="transcript"></div>
+        </div>
+
+        <div class="stats">
+            <span id="stats-text">Chunks: 0 sent / 0 done</span>
+            <span id="latency-text">Latency: --</span>
+        </div>
+
+        <div id="error-container" class="error-container" hidden>
+            <span id="error-text"></span>
+        </div>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>

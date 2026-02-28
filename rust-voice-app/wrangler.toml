@@ -1,0 +1,12 @@
+name = "voice-transcribe"
+main = "build/worker/shim.mjs"
+compatibility_date = "2026-02-28"
+
+[ai]
+binding = "AI"
+
+[build]
+command = "cargo install -q worker-build && worker-build --release"
+
+[assets]
+directory = "./public"
