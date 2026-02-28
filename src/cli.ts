@@ -50,7 +50,6 @@ async function main(): Promise<void> {
 }
 
 main().catch((e: unknown) => {
-  const err = e as Error;
-  console.error(err.stack ?? String(e));
+  console.error(e instanceof Error ? (e.stack ?? e.message) : String(e));
   process.exit(1);
 });

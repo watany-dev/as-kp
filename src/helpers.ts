@@ -61,8 +61,7 @@ export function titleCaseFromKebab(kebab: string): string {
   return parts
     .map((p) => {
       if (p.length <= 3) return p.toUpperCase();
-      const first = p[0];
-      return first ? first.toUpperCase() + p.slice(1) : p;
+      return p.charAt(0).toUpperCase() + p.slice(1);
     })
     .join(" ");
 }
