@@ -156,6 +156,17 @@ describe("walkDir", () => {
     expect(files).toHaveLength(1);
     expect(files[0]?.relPath).toBe("file.txt");
   });
+
+  it("skips symlinks (non-file, non-directory entries)", async () => {
+    const dir = path.join(tmpDir, "walk-symlink");
+    await fse.ensureDir(dir);
+    await fs.writeFile(path.join(dir, "real.txt"), "real");
+    await fs.symlink("/nonexistent-target", path.join(dir, "broken-link"));
+
+    const files = await walkDir(dir);
+    const relPaths = files.map((f) => f.relPath);
+    expect(relPaths).toEqual(["real.txt"]);
+  });
 });
 
 describe("copyResources", () => {

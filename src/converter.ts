@@ -24,7 +24,7 @@ async function writeUtf8(filePath: string, content: string, dryRun: boolean): Pr
 
 function parseSkillMarkdown(md: string): { frontmatter: Json; body: string } {
   const parsed = matter(md);
-  const fm = (parsed.data as Json) ?? {};
+  const fm = parsed.data as Json;
   const body = parsed.content.replace(/^\n+/, "");
   return { frontmatter: fm, body };
 }
