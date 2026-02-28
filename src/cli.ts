@@ -1,8 +1,12 @@
 #!/usr/bin/env node
 
+import { createRequire } from "node:module";
 import { Command } from "commander";
 import { convert } from "./converter.js";
 import { splitCsv } from "./helpers.js";
+
+const require = createRequire(import.meta.url);
+const pkg = require("../package.json") as { version: string };
 
 function parseKeywordsArg(s?: string): string[] | undefined {
   const v = (s ?? "").trim();
@@ -16,7 +20,7 @@ async function main(): Promise<void> {
   program
     .name("askp")
     .description("Convert Agent Skills packages into Kiro Powers packages.")
-    .version("0.1.0");
+    .version(pkg.version);
 
   program
     .command("convert")
