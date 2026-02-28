@@ -24,7 +24,7 @@ async function writeUtf8(filePath: string, content: string, dryRun: boolean): Pr
 
 function parseSkillMarkdown(md: string): { frontmatter: Json; body: string } {
   const parsed = matter(md);
-  const fm = (parsed.data as Json) ?? {};
+  const fm = parsed.data as Json;
   const body = parsed.content.replace(/^\n+/, "");
   return { frontmatter: fm, body };
 }
@@ -161,6 +161,20 @@ export async function convert(
 
   const powerDirAbs = path.resolve(powerDir);
   const skillDirAbs = path.resolve(skillDir);
+
+  if (powerDirAbs === skillDirAbs) {
+    throw new Error(`Output directory must differ from skill directory: ${powerDirAbs}`);
+  }
+  if (powerDirAbs.startsWith(skillDirAbs + path.sep)) {
+    throw new Error(
+      `Output directory must not be inside the skill directory: ${powerDirAbs} is under ${skillDirAbs}`,
+    );
+  }
+  if (skillDirAbs.startsWith(powerDirAbs + path.sep)) {
+    throw new Error(
+      `Skill directory must not be inside the output directory: ${skillDirAbs} is under ${powerDirAbs}`,
+    );
+  }
 
   const outExists = await fileExists(powerDirAbs);
   if (outExists) {

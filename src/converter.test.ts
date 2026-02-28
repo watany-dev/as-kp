@@ -156,6 +156,17 @@ describe("walkDir", () => {
     expect(files).toHaveLength(1);
     expect(files[0]?.relPath).toBe("file.txt");
   });
+
+  it("skips symlinks (non-file, non-directory entries)", async () => {
+    const dir = path.join(tmpDir, "walk-symlink");
+    await fse.ensureDir(dir);
+    await fs.writeFile(path.join(dir, "real.txt"), "real");
+    await fs.symlink("/nonexistent-target", path.join(dir, "broken-link"));
+
+    const files = await walkDir(dir);
+    const relPaths = files.map((f) => f.relPath);
+    expect(relPaths).toEqual(["real.txt"]);
+  });
 });
 
 describe("copyResources", () => {
@@ -410,5 +421,43 @@ describe("convert", () => {
         mcpTemplate: "/nonexistent/mcp.json",
       }),
     ).rejects.toThrow("--mcp-template not found");
+  });
+
+  it("throws if output dir is the same as skill dir", async () => {
+    const skillDir = await createSkillDir(tmpDir, "name: test\ndescription: d", "body");
+
+    await expect(
+      convert(skillDir, skillDir, {
+        overwrite: false,
+        dryRun: false,
+        noResources: false,
+      }),
+    ).rejects.toThrow("Output directory must differ from skill directory");
+  });
+
+  it("throws if output dir is inside skill dir", async () => {
+    const skillDir = await createSkillDir(tmpDir, "name: test\ndescription: d", "body");
+    const powerDir = path.join(skillDir, "output");
+
+    await expect(
+      convert(skillDir, powerDir, {
+        overwrite: false,
+        dryRun: false,
+        noResources: false,
+      }),
+    ).rejects.toThrow("Output directory must not be inside the skill directory");
+  });
+
+  it("throws if skill dir is inside output dir", async () => {
+    const powerDir = path.join(tmpDir, "power-parent");
+    const skillDir = await createSkillDir(powerDir, "name: test\ndescription: d", "body");
+
+    await expect(
+      convert(skillDir, powerDir, {
+        overwrite: true,
+        dryRun: false,
+        noResources: false,
+      }),
+    ).rejects.toThrow("Skill directory must not be inside the output directory");
   });
 });
